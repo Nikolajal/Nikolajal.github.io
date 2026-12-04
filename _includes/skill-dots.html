@@ -1,0 +1,1 @@
+{% assign dots_level = dots_level | default: 0 %}<span class="skill-dots" role="img" aria-label="{{ dots_level }} / 5">{% for i in (1..5) %}{% assign half_from = i | minus: 0.5 %}{% if dots_level >= i %}<i class="on"></i>{% elsif dots_level >= half_from %}<i class="half"></i>{% else %}<i></i>{% endif %}{% endfor %}</span>

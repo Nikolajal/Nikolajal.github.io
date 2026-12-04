@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Link preview card (LinkedIn, Facebook, X, ...), 1200x630.  build_rasters.py fills in @BG@ (the band drawn by
+     gen_band.py) and @AVATAR@ (images/profile-dark.svg) and screenshots the page into images/og-card.png. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #1E1D1D; }
+  .card { position: relative; width: 1200px; height: 630px; color: #F5F2F0; font-family: Helvetica, Arial, sans-serif; }
+  .art { position: absolute; left: 0; top: 0; width: 1200px; height: 630px; }
+  .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,29,29,.94) 0%, rgba(30,29,29,.80) 42%, rgba(30,29,29,0) 74%); }
+  .text { position: absolute; left: 84px; top: 0; height: 630px; display: flex; flex-direction: column; justify-content: center; }
+  h1 { margin: 0; font-size: 124px; line-height: .98; font-weight: 800; letter-spacing: -4px; }
+  .rule { width: 72px; height: 5px; margin: 30px 0 24px; background: #FF6B6B; }
+  .role { font-size: 42px; line-height: 1.22; font-weight: 700; color: #AFDBF5; }
+  .meta { margin-top: 20px; font-size: 27px; color: #B3A9A9; }
+  .avatar { position: absolute; right: 84px; top: 145px; width: 340px; height: 340px; border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(11,218,81,.5), 0 0 70px 6px rgba(11,218,81,.22); }
+</style>
+<div class="card">
+  <img class="art" src="@BG@">
+  <div class="scrim"></div>
+  <div class="text">
+    <h1>Nicola<br>Rubini</h1>
+    <div class="rule"></div>
+    <div class="role">Senior Consultant,<br>Credit Risk · Prometeia</div>
+    <div class="meta">PhD in particle physics · ALICE at CERN</div>
+  </div>
+  <img class="avatar" src="@AVATAR@">
+</div>

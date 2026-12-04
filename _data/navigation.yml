@@ -1,0 +1,32 @@
+# The following is the order of the links in the header of the website.
+#
+# Changing the order here will adjust the order and you can also add additional
+# links. Removing a link prevents it from showing in the header, but does not
+# prevent it from being included in the site.
+#
+# NOTE that only one of the CV options should be selected, the first is for the
+#      Markdown formatted page while the second is generated using JSON.
+
+main:
+  - title: "CV"
+    i18n: "nav.cv"
+    url: /cv/
+
+  - title: "Software"
+    i18n: "nav.software"
+    url: /portfolio/
+
+  # `also`: extra URL prefixes that keep this item highlighted on the detail pages
+  # (individual publications, talks and teaching entries live outside /research/).
+  - title: "Research"
+    i18n: "nav.research"
+    url: /research/
+    also:
+      - /publication
+      - /talks/
+      - /teaching/
+      - /talkmap
+
+  - title: "About me"
+    i18n: "nav.aboutme"
+    url: /about-me/

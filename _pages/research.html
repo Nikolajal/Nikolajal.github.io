@@ -1,0 +1,116 @@
+---
+layout: archive
+title: "Research"
+title_it: "Ricerca"
+title_fr: "Recherche"
+permalink: /research/
+author_profile: true
+---
+
+{% include base_path %}
+
+<style>
+  .archive h2[id] { scroll-margin-top: 4.5em; }
+</style>
+
+<div class="lang-block" data-lang="en">
+<p>
+  My work in particle physics: <a href="#publications">publications</a>, <a href="#talks">talks</a>, and <a href="#teaching">teaching &amp; outreach</a>.
+</p>
+</div>
+<div class="lang-block" data-lang="it" hidden>
+<p>
+  Il mio lavoro in fisica delle particelle: <a href="#publications">pubblicazioni</a>, <a href="#talks">talk</a>, <a href="#teaching">didattica e terza missione</a>.
+</p>
+</div>
+<div class="lang-block" data-lang="fr" hidden>
+<p>
+  Mon travail en physique des particules : <a href="#publications">publications</a>, <a href="#talks">présentations</a>, <a href="#teaching">enseignement et médiation</a>.
+</p>
+</div>
+
+<h2 id="publications">
+  <span class="lang-block" data-lang="en">Publications</span>
+  <span class="lang-block" data-lang="it" hidden>Pubblicazioni</span>
+  <span class="lang-block" data-lang="fr" hidden>Publications</span>
+</h2>
+
+<div class="lang-block" data-lang="en">
+<p>
+  I've contributed to a fair number of papers through the ALICE collaboration and, more recently, ePIC. The selection below highlights the work I led or contributed to most directly. For the complete picture, head over to:
+</p>
+<ul>
+  <li><a href="https://inspirehep.net/authors/1890020" target="_blank"><strong>InspireHEP</strong></a> — the canonical particle physics record, kept up to date automatically</li>
+  <li><a href="https://orcid.org/0000-0001-9874-7249" target="_blank"><strong>ORCID</strong></a> — for everything cross-disciplinary</li>
+</ul>
+</div>
+
+<div class="lang-block" data-lang="it" hidden>
+<p>
+  Ho contribuito a un buon numero di articoli attraverso la collaborazione ALICE e, più di recente, ePIC. La selezione qui sotto evidenzia il lavoro che ho guidato o a cui ho contribuito più direttamente. Per il quadro completo, visita:
+</p>
+<ul>
+  <li><a href="https://inspirehep.net/authors/1890020" target="_blank"><strong>InspireHEP</strong></a> — il registro canonico della fisica delle particelle, aggiornato automaticamente</li>
+  <li><a href="https://orcid.org/0000-0001-9874-7249" target="_blank"><strong>ORCID</strong></a> — per tutto ciò che è interdisciplinare</li>
+</ul>
+</div>
+
+<div class="lang-block" data-lang="fr" hidden>
+<p>
+  J'ai contribué à un bon nombre d'articles au sein de la collaboration ALICE et, plus récemment, d'ePIC. La sélection ci-dessous met en avant les travaux que j'ai dirigés ou auxquels j'ai le plus directement contribué. Pour la liste complète, rendez-vous sur :
+</p>
+<ul>
+  <li><a href="https://inspirehep.net/authors/1890020" target="_blank"><strong>InspireHEP</strong></a> — le registre de référence en physique des particules, mis à jour automatiquement</li>
+  <li><a href="https://orcid.org/0000-0001-9874-7249" target="_blank"><strong>ORCID</strong></a> — pour tout ce qui est interdisciplinaire</li>
+</ul>
+</div>
+
+{% if site.publication_category %}
+  {% for category in site.publication_category %}
+    {% assign title_shown = false %}
+    {% for post in site.publications reversed %}
+      {% if post.category != category[0] %}
+        {% continue %}
+      {% endif %}
+      {% unless title_shown %}
+        <h3>{{ category[1].title }}</h3>
+        {% assign title_shown = true %}
+      {% endunless %}
+      {% include archive-single.html %}
+    {% endfor %}
+  {% endfor %}
+{% else %}
+  {% for post in site.publications reversed %}
+    {% include archive-single.html %}
+  {% endfor %}
+{% endif %}
+
+<h2 id="talks">
+  <span class="lang-block" data-lang="en">Talks and presentations</span>
+  <span class="lang-block" data-lang="it" hidden>Talk e presentazioni</span>
+  <span class="lang-block" data-lang="fr" hidden>Conférences et présentations</span>
+</h2>
+
+{% if site.talkmap_link == true %}
+<p>
+  <a href="{{ base_path }}/talkmap.html">
+    <span class="lang-block" data-lang="en">See a map of all the places I've given a talk</span>
+    <span class="lang-block" data-lang="it" hidden>Guarda la mappa di tutti i luoghi in cui ho tenuto un talk</span>
+    <span class="lang-block" data-lang="fr" hidden>Voir la carte de tous les lieux où j'ai donné une présentation</span>
+  </a>
+</p>
+{% endif %}
+
+{% for post in site.talks reversed %}
+  {% include archive-single-talk.html %}
+{% endfor %}
+
+<h2 id="teaching">
+  <span class="lang-block" data-lang="en">Teaching &amp; outreach</span>
+  <span class="lang-block" data-lang="it" hidden>Didattica e terza missione</span>
+  <span class="lang-block" data-lang="fr" hidden>Enseignement et médiation</span>
+</h2>
+
+{% for post in site.teaching reversed %}
+  {% include archive-single.html %}
+{% endfor %}

@@ -1,0 +1,54 @@
+# Mirror of the "Livelli di competenza" table in the CV master (cv_master.tex): same order,
+# same self-assessed levels (1-5, half steps), rows with level >= 2.5 only.
+# from / to: first and last year of use; `to: now` means still in use.
+# name is used in every language unless name_it / name_fr override it.
+- name: "C++ (C++17/20, ROOT)"
+  from: 2015
+  to: 2026
+  level: 4.5
+
+- name: "Statistical data analysis"
+  name_it: "Analisi statistica dei dati"
+  name_fr: "Analyse statistique des données"
+  from: 2015
+  to: now
+  level: 4.5
+
+- name: "Monte Carlo simulation (Geant4, Pythia)"
+  name_it: "Simulazione Monte Carlo (Geant4, Pythia)"
+  name_fr: "Simulation Monte Carlo (Geant4, Pythia)"
+  from: 2016
+  to: 2026
+  level: 4
+
+- name: "LaTeX"
+  from: 2014
+  to: now
+  level: 4
+
+- name: "SAS"
+  from: 2026
+  to: now
+  level: 3.5
+
+- name: "SQL"
+  from: 2026
+  to: now
+  level: 3.5
+
+- name: "Python (NumPy, pandas)"
+  from: 2020
+  to: now
+  level: 3
+
+- name: "Bash / Linux"
+  from: 2020
+  to: 2026
+  level: 3
+
+- name: "Git and software-engineering practices"
+  name_it: "Git e pratiche di ingegneria del software"
+  name_fr: "Git et pratiques d'ingénierie logicielle"
+  from: 2017
+  to: now
+  level: 3

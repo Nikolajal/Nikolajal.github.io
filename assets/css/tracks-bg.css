@@ -1,0 +1,60 @@
+/* Page background: the "tracks" art as one layer behind every page.
+   Plain CSS on purpose (not part of the Sass build), so the colour functions below pass through untouched.
+   Strength is the layer opacity; the art melts into the plain page colour over the first screen. */
+
+/* html already paints the page colour; body must not paint a second, opaque one over the layer */
+html body {
+  background-color: transparent;
+}
+
+.bg-tracks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 130vh;
+  max-height: 100%; /* never taller than the page, so short pages get no extra scroll */
+  z-index: -1;
+  pointer-events: none;
+  background: url("/images/bg-tracks-light.svg") 64% 28% / cover no-repeat;
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(#000 38%, transparent 100%);
+  mask-image: linear-gradient(#000 38%, transparent 100%);
+}
+
+html[data-theme="dark"] .bg-tracks {
+  background-image: url("/images/bg-tracks-dark.svg");
+}
+
+/* nav bar as frosted glass, so the art shows through instead of sitting under a flat bar */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (background: color-mix(in srgb, red, blue)) {
+  .masthead {
+    background: color-mix(in srgb, var(--global-bg-color) 58%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .greedy-nav,
+  .masthead__menu-item {
+    background: transparent;
+  }
+}
+
+/* Avatar: one image per theme (_includes/author-profile.html). Only the inactive one is hidden, so the active
+   one keeps the theme's own sizing and display rules. */
+html:not([data-theme="dark"]) img.avatar--dark,
+html[data-theme="dark"] img.avatar--light {
+  display: none;
+}
+
+/* The footer is dark in both themes, so its text has to be light in both; the light theme set it to the dark
+   text colour, which hid the copyright and "last updated" lines. */
+.page__footer footer {
+  color: #F0ECEC;
+}
+
+@media print, (prefers-contrast: more) {
+  .bg-tracks {
+    display: none;
+  }
+}
